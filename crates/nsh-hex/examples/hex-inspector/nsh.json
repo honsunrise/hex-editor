@@ -1,0 +1,14 @@
+{
+  "name": "nsh-hex-inspector-example",
+  "id": "dev.nsh.hex.example.inspector",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true
+  },
+  "dependencies": {
+    "nsh-hex": {
+      "path": "../.."
+    }
+  }
+}

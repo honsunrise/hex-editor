@@ -1,0 +1,45 @@
+[workspace]
+members = [".", "crates/nsh-hex"]
+resolver = "3"
+
+[package]
+name = "hex-editor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "High-performance mmap-backed piece-table binary hex editor, wildcard search, binary diff, entropy analyzer, and declarative struct schema decoder"
+homepage = "https://github.com/honsunrise/hex-editor"
+repository = "https://github.com/honsunrise/hex-editor"
+keywords = ["hex", "binary", "mmap", "piece-table", "schema"]
+categories = ["development-tools", "parsing"]
+readme = "README.md"
+exclude = [
+  "crates/*",
+  ".github/*",
+  "devenv.*",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "rust-toolchain.toml",
+]
+
+[features]
+default = []
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+blake3 = "1"
+crc32fast = "1"
+memmap2 = "0.9"
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
